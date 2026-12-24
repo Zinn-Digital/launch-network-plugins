@@ -1,0 +1,56 @@
+# Publish the n8n community node (@zinn-digital/n8n-nodes-launch-directory) to npm WITH provenance.
+#
+# OWNER CARVE-OUT, IN WRITING, 2026-12-24 14:54Z (thread 1a2a82e2893bd13c, option A):
+#   "Allow ONE GitHub-hosted publish job in the public repo Zinn-Digital/launch-network-plugins,
+#    to get npm provenance."
+# Every other Zinn Digital job runs on our self-hosted box (V2 CLAUDE.md section 2.34, permanent).
+# This job is the single exception and it is GitHub-hosted ONLY because the fact below is true:
+#   FACT: npm refuses `--provenance` from self-hosted runners ("Only 'github-hosted' runners are
+#         supported when publishing with provenance", HTTP 422, V2 docs/72 D15213), and n8n's
+#         verified-node listing requires npm provenance (n8n Creator Portal rule since 2026-05-01).
+#   RE-CHECK: if npm accepts provenance from self-hosted runners, or n8n drops the provenance
+#         requirement, move this job to the box and delete this exception.
+# Recorded in V2 docs/166-self-hosted-ci.md ("GitHub-hosted exceptions") and in
+# V2 docs/credential-register.json (launch-network-plugins/NPM_TOKEN).
+#
+# Scope, by design: this workflow PUBLISHES ONLY. No tests of other packages, no other jobs, no
+# schedule, no push trigger. It runs only when started by hand on main, and the npm token lives in
+# the `npm-publish` environment (deployment branch: main only), so no other job or branch can read it.
+name: n8n publish (npm provenance)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: n8n-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # GitHub-hosted on purpose: see the owner carve-out above. Do not "fix" to a box label.
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      id-token: write # npm provenance signs with the GitHub OIDC token
+    defaults:
+      run:
+        working-directory: n8n
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm test
+      - name: Publish with provenance
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

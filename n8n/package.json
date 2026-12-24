@@ -1,6 +1,6 @@
 {
   "name": "@zinn-digital/n8n-nodes-launch-directory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "n8n nodes for The Launch Directory network: search new product launches on all 52 launch sites, trigger on new launches, read a site's feed and submit a product.",
   "keywords": [
     "n8n-community-node-package",
