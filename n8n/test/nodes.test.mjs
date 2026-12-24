@@ -38,34 +38,34 @@ function ctx(params, responder, extra = {}) {
   return c;
 }
 
-const rpc = (content) => () => ({ result: { structuredContent: content } });
+const rest = (body) => () => body;
 
-test("search sends tools/call with site keys and returns the items", async () => {
+test("search calls the network REST API with site keys and returns the items", async () => {
   const c = ctx(
     { resource: "launch", operation: "search", q: " invoice ", sort: "votes", sites: "launchdir, Beast", limit: 5 },
-    rpc({ items: [{ name: "A" }, { name: "B" }], sites_searched: 2 }),
+    rest({ items: [{ name: "A" }, { name: "B" }], sites_searched: 2 }),
   );
   const [out] = await new LaunchDirectory().execute.call(c);
   assert.deepEqual(out.map((o) => o.json.name), ["A", "B"]);
-  assert.equal(c.calls[0].url, "https://thelaunchdirectory.com/mcp/network");
-  assert.deepEqual(c.calls[0].body.params, {
-    name: "search_network",
-    arguments: { q: "invoice", sort: "votes", limit: 5, sites: ["launchdir", "beast"] },
-  });
+  assert.equal(c.calls[0].url, "https://thelaunchdirectory.com/api/v1/network/search");
+  assert.equal(c.calls[0].method, "GET");
+  assert.equal(c.calls[0].body, undefined);
+  assert.deepEqual(c.calls[0].qs, { q: "invoice", sort: "votes", limit: 5, sites: "launchdir,beast" });
 });
 
 test("a bad site key is refused before any call", async () => {
-  const c = ctx({ resource: "launch", operation: "search", q: "", sort: "newest", sites: "../x", limit: 5 }, rpc({}));
+  const c = ctx({ resource: "launch", operation: "search", q: "", sort: "newest", sites: "../x", limit: 5 }, rest({}));
   await assert.rejects(new LaunchDirectory().execute.call(c), /Site keys/);
   assert.equal(c.calls.length, 0);
 });
 
-test("a tool error surfaces its own message", async () => {
-  const c = ctx({ resource: "site", operation: "plan", url: "nope", planSites: "" }, () => ({
-    result: { isError: true, structuredContent: { error: { message: "Pass the product's website" } } },
-  }));
-  await assert.rejects(new LaunchDirectory().execute.call(c), /Pass the product's website/);
-  assert.deepEqual(c.calls[0].body.params.arguments.sites, ["all"]);
+test("a refused network request becomes a node error, and plan asks for all sites", async () => {
+  const c = ctx({ resource: "site", operation: "plan", url: "nope", planSites: "" }, () => {
+    throw Object.assign(new Error("Request failed with status code 400"), { httpCode: "400" });
+  });
+  await assert.rejects(new LaunchDirectory().execute.call(c), /refused or could not answer/);
+  assert.equal(c.calls[0].url, "https://thelaunchdirectory.com/api/v1/network/plan");
+  assert.deepEqual(c.calls[0].qs, { url: "nope", sites: "all" });
 });
 
 test("feed reads the site's REST API without credentials", async () => {

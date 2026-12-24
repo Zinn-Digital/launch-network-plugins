@@ -1,6 +1,6 @@
 import type { IDataObject, INodeExecutionData, INodeType, INodeTypeDescription, IPollFunctions } from "n8n-workflow";
 import { NodeConnectionTypes, NodeOperationError } from "n8n-workflow";
-import { cleanSite, networkCall, siteRequest } from "./GenericFunctions";
+import { cleanSite, networkRequest, siteRequest } from "./GenericFunctions";
 
 const SEEN_CAP = 1000;
 
@@ -82,7 +82,7 @@ export class LaunchDirectoryTrigger implements INodeType {
       items = (res.items as IDataObject[]) ?? [];
     } else {
       const q = (this.getNodeParameter("q") as string).trim().slice(0, 200);
-      const res = await networkCall(this, "search_network", { q, sort: "newest", limit: 50 });
+      const res = await networkRequest(this, "/search", { q, sort: "newest", limit: 50 });
       items = (res.items as IDataObject[]) ?? [];
     }
     if (this.getMode() === "manual") {

@@ -6,7 +6,7 @@ import type {
   INodeTypeDescription,
 } from "n8n-workflow";
 import { NodeConnectionTypes, NodeOperationError } from "n8n-workflow";
-import { cleanSite, credentialSite, networkCall, siteRequest } from "./GenericFunctions";
+import { cleanSite, credentialSite, networkRequest, siteRequest } from "./GenericFunctions";
 
 const SITE_KEYS = /^[a-z0-9][a-z0-9-]{0,39}$/;
 
@@ -68,7 +68,7 @@ export class LaunchDirectory implements INodeType {
           {
             name: "Get a Site's Feed",
             value: "feed",
-            action: "Get a site's launch feed",
+            action: "Get the launch feed of a site",
             description: "One site's launches: today, this week, trending, most voted, recent and more",
           },
         ],
@@ -109,7 +109,7 @@ export class LaunchDirectory implements INodeType {
         name: "limit",
         type: "number",
         typeOptions: { minValue: 1, maxValue: 50 },
-        default: 20,
+        default: 50,
         description: "Max number of results to return",
         displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
       },
@@ -157,7 +157,7 @@ export class LaunchDirectory implements INodeType {
           {
             name: "List",
             value: "list",
-            action: "List the network's launch sites",
+            action: "List the launch sites of the network",
             description: "Every site with its key, address, live listings and submit page",
           },
           {
@@ -262,7 +262,7 @@ export class LaunchDirectory implements INodeType {
             });
           }
           if (keys.length) args.sites = keys;
-          const res = await networkCall(this, "search_network", args);
+          const res = await networkRequest(this, "/search", args);
           rows = (res.items as IDataObject[]) ?? [];
         } else if (resource === "launch" && operation === "feed") {
           const site = cleanSite(this.getNodeParameter("site", i) as string);
@@ -280,11 +280,11 @@ export class LaunchDirectory implements INodeType {
           rows = (res.items as IDataObject[]) ?? [];
         } else if (resource === "site" && operation === "list") {
           const q = (this.getNodeParameter("filter", i) as string).trim();
-          const res = await networkCall(this, "list_network_sites", q ? { q } : {});
+          const res = await networkRequest(this, "/sites", q ? { q } : {});
           rows = (res.sites as IDataObject[]) ?? [];
         } else if (resource === "site" && operation === "plan") {
           const keys = siteKeys(this.getNodeParameter("planSites", i) as string);
-          const res = await networkCall(this, "plan_network_submission", {
+          const res = await networkRequest(this, "/plan", {
             url: (this.getNodeParameter("url", i) as string).trim(),
             sites: keys.length ? keys : ["all"],
           });
@@ -310,7 +310,7 @@ export class LaunchDirectory implements INodeType {
           out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
           continue;
         }
-        throw error;
+        throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
       }
     }
     return [out];
