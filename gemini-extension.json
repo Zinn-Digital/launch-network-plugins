@@ -1,0 +1,11 @@
+{
+  "name": "launch-network",
+  "version": "1.0.0",
+  "description": "The Launch Directory network in Gemini CLI: search new product launches on all 52 launch and discovery sites at once, and plan a launch on one site or many.",
+  "mcpServers": {
+    "launch-network": {
+      "httpUrl": "https://thelaunchdirectory.com/mcp/network"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

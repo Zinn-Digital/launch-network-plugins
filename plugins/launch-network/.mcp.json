@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "launch-network": {
+      "type": "http",
+      "url": "https://thelaunchdirectory.com/mcp/network"
+    }
+  }
+}

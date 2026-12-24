@@ -1,0 +1,18 @@
+{
+  "name": "launch-network",
+  "version": "1.0.0",
+  "description": "The Launch Directory network in Claude Code: search launches on all 52 sites at once and plan a product launch on one site or many.",
+  "author": {
+    "name": "Zinn Digital",
+    "url": "https://zinndigital.com"
+  },
+  "homepage": "https://thelaunchdirectory.com/developers/mcp#network",
+  "repository": "https://github.com/Zinn-Digital/launch-network-plugins",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "launch",
+    "startups",
+    "directory",
+    "mcp"
+  ]
+}

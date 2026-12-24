@@ -1,0 +1,29 @@
+{
+  "name": "launch-network",
+  "owner": {
+    "name": "Zinn Digital",
+    "email": "support@zinndigital.com"
+  },
+  "metadata": {
+    "description": "The Launch Directory network for Claude Code: search launches on 52 launch and discovery sites and plan a product launch.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "launch-network",
+      "source": "./plugins/launch-network",
+      "description": "Search new product launches on all 52 sites of The Launch Directory network at once, and plan a launch on one site or many (read-only, no sign-in).",
+      "version": "1.0.0",
+      "homepage": "https://thelaunchdirectory.com/developers/mcp#network",
+      "license": "GPL-2.0-or-later",
+      "category": "productivity",
+      "keywords": [
+        "launch",
+        "startups",
+        "product-launch",
+        "directory",
+        "mcp"
+      ]
+    }
+  ]
+}
