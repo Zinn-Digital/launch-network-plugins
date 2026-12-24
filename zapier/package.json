@@ -1,0 +1,19 @@
+{
+  "name": "launch-directory-network-zapier",
+  "version": "1.0.0",
+  "description": "Zapier integration for The Launch Directory network: new launches across 52 sites, and submit a product by its URL.",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "author": "Zinn Digital Ltd",
+  "homepage": "https://thelaunchdirectory.com/developers",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "zapier-platform-core": "19.4.0"
+  }
+}
