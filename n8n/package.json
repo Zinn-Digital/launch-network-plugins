@@ -1,0 +1,55 @@
+{
+  "name": "@zinn-digital/n8n-nodes-launch-directory",
+  "version": "1.0.0",
+  "description": "n8n nodes for The Launch Directory network: search new product launches on all 52 launch sites, trigger on new launches, read a site's feed and submit a product.",
+  "keywords": [
+    "n8n-community-node-package",
+    "launch directory",
+    "product launch",
+    "startup",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://thelaunchdirectory.com/developers",
+  "author": {
+    "name": "Zinn Digital Ltd",
+    "url": "https://zinndigital.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zinn-Digital/launch-network-plugins.git",
+    "directory": "n8n"
+  },
+  "main": "index.js",
+  "files": [
+    "dist",
+    "index.js"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/copy-icons.mjs",
+    "test": "node --test test/nodes.test.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/LaunchDirectoryApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/LaunchDirectory/LaunchDirectory.node.js",
+      "dist/nodes/LaunchDirectory/LaunchDirectoryTrigger.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "n8n-workflow": "^3.7.3",
+    "typescript": "^7.1.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "engines": {
+    "node": ">=20.15"
+  }
+}

@@ -27,6 +27,12 @@ gemini extensions install https://github.com/Zinn-Digital/launch-network-plugins
 It calls the same public read-only endpoint and needs no key. Build it with `npm install && npm run build` in that
 folder. The Raycast extension is MIT licensed, as the Raycast Store requires.
 
+## n8n
+
+`n8n/` is the community node package `@zinn-digital/n8n-nodes-launch-directory` (npm): a polling trigger for new
+launches on one site or the whole network, and an action node (search the network, a site's feed, list sites, plan a
+launch, and submit a product with a site API key). Install it in n8n under Settings > Community Nodes. MIT licensed.
+
 ## Everything else
 
 Claude (claude.ai connector directory: "The Launch Directory Network"), Cursor, VS Code and any MCP client: https://thelaunchdirectory.com/developers/mcp#network
