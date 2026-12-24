@@ -21,6 +21,12 @@ Without the plugin: `claude mcp add --transport http launch-network https://thel
 gemini extensions install https://github.com/Zinn-Digital/launch-network-plugins
 ```
 
+## Raycast
+
+`raycast/` is the Raycast extension "Launch Directory Network" (Search Launches, Browse Launch Sites, Plan a Launch).
+It calls the same public read-only endpoint and needs no key. Build it with `npm install && npm run build` in that
+folder. The Raycast extension is MIT licensed, as the Raycast Store requires.
+
 ## Everything else
 
 Claude (claude.ai connector directory: "The Launch Directory Network"), Cursor, VS Code and any MCP client: https://thelaunchdirectory.com/developers/mcp#network
