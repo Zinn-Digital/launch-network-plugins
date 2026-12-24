@@ -1,4 +1,7 @@
 {
+  "textDir": {
+    "message": "rtl"
+  },
   "extName": {
     "message": "شبكة Launch Directory"
   },

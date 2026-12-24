@@ -5,7 +5,7 @@ const t = (key, subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (id) => document.getElementById(id);
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
-document.documentElement.dir = chrome.i18n.getMessage("@@bidi_dir") || "ltr";
+document.documentElement.dir = t("textDir") === "rtl" ? "rtl" : "ltr";
 for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t(el.dataset.i18n);
 $("q").placeholder = t("searchPlaceholder");
 $("site").setAttribute("aria-label", t("siteLabel"));
@@ -20,7 +20,10 @@ function failText(err) {
 }
 
 // ---- submit this site
+// The tab's address is never sent to our API: the submit link is built here from the site's public submit page,
+// and the address only reaches the launch site the user chooses to open.
 let tabUrl = null;
+let networkSites = [];
 
 async function initSubmit() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -29,8 +32,8 @@ async function initSubmit() {
   $("submit").disabled = !tabUrl;
   $("submit-all").disabled = !tabUrl;
   try {
-    const sites = await LD.sites();
-    for (const s of sites) {
+    networkSites = await LD.sites();
+    for (const s of networkSites) {
       const opt = document.createElement("option");
       opt.value = s.key;
       opt.textContent = s.name;
@@ -42,36 +45,30 @@ async function initSubmit() {
   }
 }
 
-$("submit").addEventListener("click", async () => {
+$("submit").addEventListener("click", () => {
   if (!tabUrl) return;
-  try {
-    const plan = await LD.plan(tabUrl, [$("site").value || "launchdir"]);
-    if (plan.sites[0]) openTab(plan.sites[0].submit_page);
-  } catch (err) {
-    $("tab-domain").textContent = failText(err);
-  }
+  const site = networkSites.find((s) => s.key === $("site").value) || networkSites[0];
+  const link = site && LD.submitLink(site.submit, tabUrl);
+  if (link) openTab(link);
 });
 
-$("submit-all").addEventListener("click", async () => {
+$("submit-all").addEventListener("click", () => {
   if (!tabUrl) return;
   const list = $("plan");
   list.replaceChildren();
-  try {
-    const plan = await LD.plan(tabUrl, ["all"]);
-    for (const s of plan.sites) {
-      const li = document.createElement("li");
-      const a = document.createElement("a");
-      a.href = s.submit_page;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = s.name;
-      li.append(a);
-      list.append(li);
-    }
-    list.hidden = false;
-  } catch (err) {
-    $("tab-domain").textContent = failText(err);
+  for (const s of networkSites) {
+    const link = LD.submitLink(s.submit, tabUrl);
+    if (!link) continue;
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = link;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = s.name;
+    li.append(a);
+    list.append(li);
   }
+  list.hidden = false;
 });
 
 // ---- launches

@@ -1,4 +1,7 @@
 {
+  "textDir": {
+    "message": "ltr"
+  },
   "extName": {
     "message": "Launch Directory Network"
   },

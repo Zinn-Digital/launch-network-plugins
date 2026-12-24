@@ -33,6 +33,16 @@ test("errors: tool error, rpc error, http, unreachable, empty answer", async () 
   await assert.rejects(LD.callTool("x", {}, fake(200, { result: {} })), /bad answer/);
 });
 
+test("submitLink fills the product address into an https submit page only", () => {
+  assert.equal(
+    LD.submitLink("https://beastlaunches.com/submit", "https://a.com/"),
+    "https://beastlaunches.com/submit?url=https%3A%2F%2Fa.com%2F",
+  );
+  assert.equal(LD.submitLink("http://x.com/submit", "https://a.com/"), null);
+  assert.equal(LD.submitLink("javascript:alert(1)", "https://a.com/"), null);
+  assert.equal(LD.submitLink("not a url", "https://a.com/"), null);
+});
+
 test("plan passes the chosen sites through", async () => {
   const seen = {};
   await LD.plan("https://a.com/", ["all"], fake(200, { result: { structuredContent: { sites: [] } } }, seen));

@@ -42,10 +42,24 @@
     return u.origin + "/";
   }
 
+  /** The site's public submit page with the product address filled in; only https submit pages are used. */
+  function submitLink(submitPage, productUrl) {
+    let u;
+    try {
+      u = new URL(submitPage);
+    } catch {
+      return null;
+    }
+    if (u.protocol !== "https:") return null;
+    u.searchParams.set("url", productUrl);
+    return u.toString();
+  }
+
   const api = {
     ENDPOINT,
     callTool,
     submittableUrl,
+    submitLink,
     search: (q, sort, fetcher) =>
       callTool("search_network", { q: (q || "").trim().slice(0, 200), sort, limit: 25 }, fetcher),
     sites: (fetcher) => callTool("list_network_sites", {}, fetcher).then((r) => r.sites),
