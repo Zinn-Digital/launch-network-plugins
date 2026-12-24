@@ -23,7 +23,7 @@ gemini extensions install https://github.com/Zinn-Digital/launch-network-plugins
 
 ## Raycast
 
-`raycast/` is the Raycast extension "Launch Directory Network" (Search Launches, Browse Launch Sites, Plan a Launch).
+`raycast/` is the Raycast extension "Launch Directory Network" (Search Launches, Browse Launch Sites, Plan Launch).
 It calls the same public read-only endpoint and needs no key. Build it with `npm install && npm run build` in that
 folder. The Raycast extension is MIT licensed, as the Raycast Store requires.
 
