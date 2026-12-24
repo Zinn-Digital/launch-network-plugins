@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Launch Directory Netzwerk"
+  },
+  "extDescription": {
+    "message": "Neue Produkt-Launches von 52 Launch-Seiten in einem Popup, und die aktuelle Website mit einem Klick einreichen."
+  },
+  "submitTitle": {
+    "message": "Diese Website einreichen"
+  },
+  "submitButton": {
+    "message": "Einreichen"
+  },
+  "submitAll": {
+    "message": "Einreichungsseiten für alle Netzwerkseiten anzeigen"
+  },
+  "submitNote": {
+    "message": "Die Einreichungsseite öffnet sich mit der Adresse dieser Website. Sie melden sich an und reichen auf der Seite ein; die Erweiterung sendet oder bezahlt nichts."
+  },
+  "launchesTitle": {
+    "message": "Launches im Netzwerk"
+  },
+  "sortNewest": {
+    "message": "Neueste"
+  },
+  "sortVotes": {
+    "message": "Meiste Stimmen"
+  },
+  "sortLabel": {
+    "message": "Sortierung"
+  },
+  "siteLabel": {
+    "message": "Launch-Seite"
+  },
+  "searchPlaceholder": {
+    "message": "Launches auf allen Seiten suchen"
+  },
+  "notSubmittable": {
+    "message": "Öffnen Sie eine Website in diesem Tab, um sie einzureichen."
+  },
+  "errorUnreachable": {
+    "message": "The Launch Directory ist nicht erreichbar. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
+  },
+  "errorGeneric": {
+    "message": "Etwas ist schiefgelaufen. Versuchen Sie es in einer Minute erneut."
+  },
+  "loading": {
+    "message": "Wird geladen…"
+  },
+  "liveOn": {
+    "message": "Live auf $1 Seite(n) · $2 Stimme(n)"
+  },
+  "fromSites": {
+    "message": "Von $1 Launch-Seiten"
+  },
+  "noResults": {
+    "message": "Kein passender Launch."
+  }
+}

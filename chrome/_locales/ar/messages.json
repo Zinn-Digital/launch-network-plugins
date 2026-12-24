@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "شبكة Launch Directory"
+  },
+  "extDescription": {
+    "message": "إطلاقات المنتجات الجديدة من 52 موقع إطلاق في نافذة واحدة، وأرسل الموقع الذي تتصفحه بنقرة واحدة."
+  },
+  "submitTitle": {
+    "message": "أرسل هذا الموقع"
+  },
+  "submitButton": {
+    "message": "إرسال"
+  },
+  "submitAll": {
+    "message": "اعرض صفحات الإرسال لكل مواقع الشبكة"
+  },
+  "submitNote": {
+    "message": "تفتح صفحة الإرسال وعنوان هذا الموقع معبأ مسبقًا. تسجّل الدخول وترسل على الموقع نفسه؛ لا يُرسل أو يُدفع أي شيء من الإضافة."
+  },
+  "launchesTitle": {
+    "message": "الإطلاقات على الشبكة"
+  },
+  "sortNewest": {
+    "message": "الأحدث"
+  },
+  "sortVotes": {
+    "message": "الأكثر تصويتًا"
+  },
+  "sortLabel": {
+    "message": "الترتيب"
+  },
+  "siteLabel": {
+    "message": "موقع الإطلاق"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث في الإطلاقات على كل المواقع"
+  },
+  "notSubmittable": {
+    "message": "افتح موقعًا في هذا التبويب لإرساله."
+  },
+  "errorUnreachable": {
+    "message": "تعذّر الوصول إلى Launch Directory. تحقّق من اتصالك وحاول مرة أخرى."
+  },
+  "errorGeneric": {
+    "message": "حدث خطأ ما. حاول مرة أخرى بعد دقيقة."
+  },
+  "loading": {
+    "message": "جارٍ التحميل…"
+  },
+  "liveOn": {
+    "message": "منشور على $1 موقع · $2 صوت"
+  },
+  "fromSites": {
+    "message": "من $1 موقع إطلاق"
+  },
+  "noResults": {
+    "message": "لا يوجد إطلاق مطابق."
+  }
+}

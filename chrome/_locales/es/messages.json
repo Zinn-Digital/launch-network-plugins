@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Red Launch Directory"
+  },
+  "extDescription": {
+    "message": "Los nuevos lanzamientos de productos de 52 sitios de lanzamiento en una ventana, y envía el sitio que visitas con un clic."
+  },
+  "submitTitle": {
+    "message": "Enviar este sitio"
+  },
+  "submitButton": {
+    "message": "Enviar"
+  },
+  "submitAll": {
+    "message": "Ver las páginas de envío de todos los sitios de la red"
+  },
+  "submitNote": {
+    "message": "La página de envío se abre con la dirección de este sitio ya rellenada. Inicias sesión y lo envías en el sitio; la extensión no envía ni cobra nada."
+  },
+  "launchesTitle": {
+    "message": "Lanzamientos en la red"
+  },
+  "sortNewest": {
+    "message": "Más recientes"
+  },
+  "sortVotes": {
+    "message": "Más votados"
+  },
+  "sortLabel": {
+    "message": "Ordenar"
+  },
+  "siteLabel": {
+    "message": "Sitio de lanzamiento"
+  },
+  "searchPlaceholder": {
+    "message": "Buscar lanzamientos en todos los sitios"
+  },
+  "notSubmittable": {
+    "message": "Abre un sitio web en esta pestaña para enviarlo."
+  },
+  "errorUnreachable": {
+    "message": "No se pudo conectar con The Launch Directory. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "errorGeneric": {
+    "message": "Algo salió mal. Inténtalo de nuevo en un minuto."
+  },
+  "loading": {
+    "message": "Cargando…"
+  },
+  "liveOn": {
+    "message": "Publicado en $1 sitio(s) · $2 voto(s)"
+  },
+  "fromSites": {
+    "message": "De $1 sitios de lanzamiento"
+  },
+  "noResults": {
+    "message": "Ningún lanzamiento coincide."
+  }
+}

@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light dark;
+  --ink: #1a1814;
+  --paper: #f5f0e6;
+  --accent: #8f1a1a;
+  --muted: #6b655c;
+  --line: #ddd5c6;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f5f0e6;
+    --paper: #1a1814;
+    --muted: #a89f92;
+    --line: #3a352d;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  inline-size: 380px;
+  margin: 0;
+  padding-block: 12px;
+  padding-inline: 14px;
+  font: 13px/1.4 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 10px;
+  font-size: 14px;
+}
+h2 {
+  font-size: 13px;
+  margin-block: 8px 6px;
+}
+section {
+  border-block-start: 1px solid var(--line);
+  padding-block: 4px 10px;
+}
+.row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.between {
+  justify-content: space-between;
+}
+select,
+input,
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding-block: 5px;
+  padding-inline: 8px;
+}
+select#site {
+  flex: 1;
+  min-inline-size: 0;
+}
+input {
+  inline-size: 100%;
+}
+button#submit {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.link {
+  border: 0;
+  padding-inline: 0;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+.muted {
+  color: var(--muted);
+  margin-block: 4px;
+}
+.small {
+  font-size: 11px;
+}
+ol,
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.launches li,
+.plan li {
+  padding-block: 6px;
+  border-block-end: 1px solid var(--line);
+}
+.plan {
+  max-block-size: 140px;
+  overflow-y: auto;
+}
+.launches {
+  max-block-size: 300px;
+  overflow-y: auto;
+}
+a {
+  color: inherit;
+}
+.launches a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.launches a:hover {
+  text-decoration: underline;
+}
+.meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+footer {
+  margin-block-start: 8px;
+  font-size: 11px;
+  text-align: center;
+}

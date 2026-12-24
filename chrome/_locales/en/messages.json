@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Launch Directory Network"
+  },
+  "extDescription": {
+    "message": "New product launches from 52 launch sites in one popup, and submit the site you are on in one click."
+  },
+  "submitTitle": {
+    "message": "Submit this site"
+  },
+  "submitButton": {
+    "message": "Submit"
+  },
+  "submitAll": {
+    "message": "Show submit pages for every network site"
+  },
+  "submitNote": {
+    "message": "The submit page opens with this site's address filled in. You sign in and submit on the site; nothing is sent or paid from the extension."
+  },
+  "launchesTitle": {
+    "message": "Launches on the network"
+  },
+  "sortNewest": {
+    "message": "Newest"
+  },
+  "sortVotes": {
+    "message": "Most voted"
+  },
+  "sortLabel": {
+    "message": "Sort"
+  },
+  "siteLabel": {
+    "message": "Launch site"
+  },
+  "searchPlaceholder": {
+    "message": "Search launches on all sites"
+  },
+  "notSubmittable": {
+    "message": "Open a website in this tab to submit it."
+  },
+  "errorUnreachable": {
+    "message": "The Launch Directory could not be reached. Check your connection and try again."
+  },
+  "errorGeneric": {
+    "message": "Something went wrong. Try again in a minute."
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "liveOn": {
+    "message": "Live on $1 site(s) · $2 vote(s)"
+  },
+  "fromSites": {
+    "message": "From $1 launch sites"
+  },
+  "noResults": {
+    "message": "No launch matches."
+  }
+}

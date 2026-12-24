@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Réseau Launch Directory"
+  },
+  "extDescription": {
+    "message": "Les nouveaux lancements de produits de 52 sites de lancement dans une fenêtre, et soumettez le site que vous consultez en un clic."
+  },
+  "submitTitle": {
+    "message": "Soumettre ce site"
+  },
+  "submitButton": {
+    "message": "Soumettre"
+  },
+  "submitAll": {
+    "message": "Afficher les pages de soumission de tous les sites du réseau"
+  },
+  "submitNote": {
+    "message": "La page de soumission s'ouvre avec l'adresse de ce site déjà remplie. Vous vous connectez et soumettez sur le site ; l'extension n'envoie ni ne paie rien."
+  },
+  "launchesTitle": {
+    "message": "Lancements sur le réseau"
+  },
+  "sortNewest": {
+    "message": "Plus récents"
+  },
+  "sortVotes": {
+    "message": "Plus votés"
+  },
+  "sortLabel": {
+    "message": "Trier"
+  },
+  "siteLabel": {
+    "message": "Site de lancement"
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher des lancements sur tous les sites"
+  },
+  "notSubmittable": {
+    "message": "Ouvrez un site web dans cet onglet pour le soumettre."
+  },
+  "errorUnreachable": {
+    "message": "The Launch Directory est injoignable. Vérifiez votre connexion et réessayez."
+  },
+  "errorGeneric": {
+    "message": "Un problème est survenu. Réessayez dans une minute."
+  },
+  "loading": {
+    "message": "Chargement…"
+  },
+  "liveOn": {
+    "message": "En ligne sur $1 site(s) · $2 vote(s)"
+  },
+  "fromSites": {
+    "message": "Depuis $1 sites de lancement"
+  },
+  "noResults": {
+    "message": "Aucun lancement ne correspond."
+  }
+}

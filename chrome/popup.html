@@ -1,0 +1,44 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon32.png" alt="" width="20" height="20" />
+      <strong data-i18n="extName"></strong>
+    </header>
+
+    <section class="submit" aria-labelledby="submit-title">
+      <h2 id="submit-title" data-i18n="submitTitle"></h2>
+      <p class="muted" id="tab-domain"></p>
+      <div class="row">
+        <select id="site" aria-label=""></select>
+        <button id="submit" type="button" data-i18n="submitButton"></button>
+      </div>
+      <button id="submit-all" class="link" type="button" data-i18n="submitAll"></button>
+      <ul id="plan" class="plan" hidden></ul>
+      <p class="muted small" data-i18n="submitNote"></p>
+    </section>
+
+    <section aria-labelledby="launches-title">
+      <div class="row between">
+        <h2 id="launches-title" data-i18n="launchesTitle"></h2>
+        <select id="sort" aria-label="">
+          <option value="newest" data-i18n="sortNewest"></option>
+          <option value="votes" data-i18n="sortVotes"></option>
+        </select>
+      </div>
+      <input id="q" type="search" autocomplete="off" />
+      <p id="status" class="muted" role="status"></p>
+      <ol id="launches" class="launches"></ol>
+    </section>
+
+    <footer>
+      <a href="https://thelaunchdirectory.com/" target="_blank" rel="noopener">thelaunchdirectory.com</a>
+    </footer>
+    <script src="api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
