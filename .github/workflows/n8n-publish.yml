@@ -1,6 +1,6 @@
 # Publish ONE of our two n8n community nodes to npm WITH provenance, chosen by hand:
 #   n8n           -> @zinn-digital/n8n-nodes-launch-directory
-#   zinn-hub-n8n  -> the Zinn Hub node
+#   zinn-hub-n8n  -> @zinn-digital/n8n-nodes-zinn-hub
 #
 # OWNER CARVE-OUT, IN WRITING, 2026-12-24 14:54Z (thread 1a2a82e2893bd13c, option A):
 #   "Allow ONE GitHub-hosted publish job in the public repo Zinn-Digital/launch-network-plugins,

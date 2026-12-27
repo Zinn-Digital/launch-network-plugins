@@ -33,6 +33,12 @@ folder. The Raycast extension is MIT licensed, as the Raycast Store requires.
 launches on one site or the whole network, and an action node (search the network, a site's feed, list sites, plan a
 launch, and submit a product with a site API key). Install it in n8n under Settings > Community Nodes. MIT licensed.
 
+## n8n for Zinn Hub
+
+`zinn-hub-n8n/` is the community node package `@zinn-digital/n8n-nodes-zinn-hub` (npm) for
+[Zinn Hub](https://zinnhub.com): start workflows from orders, messages and job matches, reply in a conversation and
+save listing drafts. It needs a Zinn Hub API key. MIT licensed.
+
 ## Everything else
 
 Claude (claude.ai connector directory: "The Launch Directory Network"), Cursor, VS Code and any MCP client: https://thelaunchdirectory.com/developers/mcp#network

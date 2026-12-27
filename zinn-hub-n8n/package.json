@@ -1,0 +1,56 @@
+{
+	"name": "@zinn-digital/n8n-nodes-zinn-hub",
+	"version": "1.0.0",
+	"description": "n8n community node for Zinn Hub: start workflows from orders, messages and job matches, reply to conversations and create listing drafts",
+	"license": "MIT",
+	"homepage": "https://zinnhub.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"zinnhub",
+		"freelance",
+		"marketplace"
+	],
+	"author": {
+		"name": "Zinn Digital LTD",
+		"email": "office@zinnhub.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Zinn-Digital/launch-network-plugins.git",
+		"directory": "zinn-hub-n8n"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"test": "npm run build && node --test test/*.test.mjs",
+		"prepublishOnly": "npm run lint && npm test"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ZinnHubApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/ZinnHub/ZinnHub.node.js",
+			"dist/nodes/ZinnHub/ZinnHubTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.8.1",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	},
+	"publishConfig": {
+		"access": "public"
+	}
+}
