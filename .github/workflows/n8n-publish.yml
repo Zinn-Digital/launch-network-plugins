@@ -1,8 +1,12 @@
-# Publish the n8n community node (@zinn-digital/n8n-nodes-launch-directory) to npm WITH provenance.
+# Publish ONE of our two n8n community nodes to npm WITH provenance, chosen by hand:
+#   n8n           -> @zinn-digital/n8n-nodes-launch-directory
+#   zinn-hub-n8n  -> the Zinn Hub node
 #
 # OWNER CARVE-OUT, IN WRITING, 2026-12-24 14:54Z (thread 1a2a82e2893bd13c, option A):
 #   "Allow ONE GitHub-hosted publish job in the public repo Zinn-Digital/launch-network-plugins,
 #    to get npm provenance."
+# EXTENDED BY THE OWNER, IN WRITING, 2026-12-27 11:19Z (thread 1a2b7395c6355e4b, "YES"): the same
+# job may also publish the Zinn Hub n8n package. That one extra package, nothing wider.
 # Every other Zinn Digital job runs on our self-hosted box (V2 CLAUDE.md section 2.34, permanent).
 # This job is the single exception and it is GitHub-hosted ONLY because the fact below is true:
 #   FACT: npm refuses `--provenance` from self-hosted runners ("Only 'github-hosted' runners are
@@ -19,7 +23,15 @@
 name: n8n publish (npm provenance)
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Folder of the package to publish
+        required: true
+        type: choice
+        options:
+          - n8n
+          - zinn-hub-n8n
 
 permissions:
   contents: read
@@ -38,7 +50,7 @@ jobs:
       id-token: write # npm provenance signs with the GitHub OIDC token
     defaults:
       run:
-        working-directory: n8n
+        working-directory: ${{ inputs.package }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
