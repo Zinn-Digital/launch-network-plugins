@@ -7,7 +7,7 @@ export class LaunchDirectoryApi implements ICredentialType {
 
   documentationUrl = "https://thelaunchdirectory.com/developers";
 
-  icon = "file:launchdirectory.svg" as const;
+  icon = { light: "file:launchdirectory.svg", dark: "file:launchdirectory.dark.svg" } as const;
 
   properties: INodeProperties[] = [
     {

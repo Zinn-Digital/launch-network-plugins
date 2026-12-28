@@ -21,7 +21,7 @@ export class LaunchDirectory implements INodeType {
   description: INodeTypeDescription = {
     displayName: "Launch Directory Network",
     name: "launchDirectory",
-    icon: "file:launchdirectory.svg",
+    icon: { light: "file:launchdirectory.svg", dark: "file:launchdirectory.dark.svg" },
     group: ["transform"],
     version: 1,
     subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
@@ -75,36 +75,6 @@ export class LaunchDirectory implements INodeType {
         default: "search",
       },
       {
-        displayName: "Search Words",
-        name: "q",
-        type: "string",
-        default: "",
-        placeholder: "invoice software",
-        description: "Leave empty to browse the newest or most voted launches",
-        displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
-      },
-      {
-        displayName: "Sort",
-        name: "sort",
-        type: "options",
-        options: [
-          { name: "Best Match", value: "relevance" },
-          { name: "Newest", value: "newest" },
-          { name: "Most Voted", value: "votes" },
-        ],
-        default: "relevance",
-        displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
-      },
-      {
-        displayName: "Site Keys",
-        name: "sites",
-        type: "string",
-        default: "",
-        placeholder: "launchdir, beast",
-        description: "Comma-separated site keys to limit the search to (from Network Site > List). Empty = every site.",
-        displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
-      },
-      {
         displayName: "Limit",
         name: "limit",
         type: "number",
@@ -114,9 +84,47 @@ export class LaunchDirectory implements INodeType {
         displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
       },
       {
+        displayName: "Additional Fields",
+        name: "additionalFields",
+        type: "collection",
+        placeholder: "Add Field",
+        default: {},
+        displayOptions: { show: { resource: ["launch"], operation: ["search"] } },
+        options: [
+          {
+            displayName: "Search Words",
+            name: "q",
+            type: "string",
+            default: "",
+            placeholder: "invoice software",
+            description: "Leave empty to browse the newest or most voted launches",
+          },
+          {
+            displayName: "Site Keys",
+            name: "sites",
+            type: "string",
+            default: "",
+            placeholder: "launchdir, beast",
+            description: "Comma-separated site keys to limit the search to (from Network Site > List). Empty = every site.",
+          },
+          {
+            displayName: "Sort",
+            name: "sort",
+            type: "options",
+            options: [
+              { name: "Best Match", value: "relevance" },
+              { name: "Newest", value: "newest" },
+              { name: "Most Voted", value: "votes" },
+            ],
+            default: "relevance",
+          },
+        ],
+      },
+      {
         displayName: "Site",
         name: "site",
         type: "string",
+        required: true,
         default: "thelaunchdirectory.com",
         description: "The network site's domain",
         displayOptions: { show: { resource: ["launch"], operation: ["feed"] } },
@@ -125,6 +133,7 @@ export class LaunchDirectory implements INodeType {
         displayName: "Section",
         name: "section",
         type: "options",
+        required: true,
         options: [
           { name: "Most Followed", value: "most-followed" },
           { name: "Most Viewed", value: "most-viewed" },
@@ -139,12 +148,21 @@ export class LaunchDirectory implements INodeType {
         displayOptions: { show: { resource: ["launch"], operation: ["feed"] } },
       },
       {
-        displayName: "Per Page",
-        name: "perPage",
-        type: "number",
-        typeOptions: { minValue: 1, maxValue: 100 },
-        default: 20,
+        displayName: "Additional Fields",
+        name: "additionalFields",
+        type: "collection",
+        placeholder: "Add Field",
+        default: {},
         displayOptions: { show: { resource: ["launch"], operation: ["feed"] } },
+        options: [
+          {
+            displayName: "Per Page",
+            name: "perPage",
+            type: "number",
+            typeOptions: { minValue: 1, maxValue: 100 },
+            default: 20,
+          },
+        ],
       },
       // ---- site
       {
@@ -171,13 +189,22 @@ export class LaunchDirectory implements INodeType {
         default: "list",
       },
       {
-        displayName: "Filter",
-        name: "filter",
-        type: "string",
-        default: "",
-        placeholder: "saas",
-        description: "Words in the site's name, tagline or domain",
+        displayName: "Additional Fields",
+        name: "additionalFields",
+        type: "collection",
+        placeholder: "Add Field",
+        default: {},
         displayOptions: { show: { resource: ["site"], operation: ["list"] } },
+        options: [
+          {
+            displayName: "Filter",
+            name: "filter",
+            type: "string",
+            default: "",
+            placeholder: "saas",
+            description: "Words in the site's name, tagline or domain",
+          },
+        ],
       },
       {
         displayName: "Product Website",
@@ -189,12 +216,21 @@ export class LaunchDirectory implements INodeType {
         displayOptions: { show: { resource: ["site"], operation: ["plan"] } },
       },
       {
-        displayName: "Site Keys",
-        name: "planSites",
-        type: "string",
-        default: "all",
-        description: 'Comma-separated site keys, or "all"',
+        displayName: "Additional Fields",
+        name: "additionalFields",
+        type: "collection",
+        placeholder: "Add Field",
+        default: {},
         displayOptions: { show: { resource: ["site"], operation: ["plan"] } },
+        options: [
+          {
+            displayName: "Site Keys",
+            name: "sites",
+            type: "string",
+            default: "all",
+            description: 'Comma-separated site keys, or "all"',
+          },
+        ],
       },
       // ---- draft
       {
@@ -248,14 +284,16 @@ export class LaunchDirectory implements INodeType {
       try {
         const resource = this.getNodeParameter("resource", i) as string;
         const operation = this.getNodeParameter("operation", i) as string;
+        // Optional fields live in one collection; a field the user did not add keeps its default here.
+        const extra = this.getNodeParameter("additionalFields", i, {}) as IDataObject;
         let rows: IDataObject[] = [];
         if (resource === "launch" && operation === "search") {
           const args: IDataObject = {
-            q: (this.getNodeParameter("q", i) as string).trim().slice(0, 200),
-            sort: this.getNodeParameter("sort", i) as string,
+            q: String(extra.q ?? "").trim().slice(0, 200),
+            sort: (extra.sort as string) || "relevance",
             limit: this.getNodeParameter("limit", i) as number,
           };
-          const keys = siteKeys(this.getNodeParameter("sites", i) as string);
+          const keys = siteKeys(String(extra.sites ?? ""));
           if (keys.some((k) => !SITE_KEYS.test(k))) {
             throw new NodeOperationError(this.getNode(), "Site keys are lowercase letters, digits and dashes", {
               itemIndex: i,
@@ -274,16 +312,16 @@ export class LaunchDirectory implements INodeType {
           const res = await siteRequest(this, site, "GET", "/launches", {
             qs: {
               section: this.getNodeParameter("section", i) as string,
-              per_page: this.getNodeParameter("perPage", i) as number,
+              per_page: (extra.perPage as number) || 20,
             },
           });
           rows = (res.items as IDataObject[]) ?? [];
         } else if (resource === "site" && operation === "list") {
-          const q = (this.getNodeParameter("filter", i) as string).trim();
+          const q = String(extra.filter ?? "").trim();
           const res = await networkRequest(this, "/sites", q ? { q } : {});
           rows = (res.sites as IDataObject[]) ?? [];
         } else if (resource === "site" && operation === "plan") {
-          const keys = siteKeys(this.getNodeParameter("planSites", i) as string);
+          const keys = siteKeys(String(extra.sites ?? "all"));
           const res = await networkRequest(this, "/plan", {
             url: (this.getNodeParameter("url", i) as string).trim(),
             sites: keys.length ? keys : ["all"],

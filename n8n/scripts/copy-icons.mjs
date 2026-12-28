@@ -3,5 +3,7 @@ import { copyFileSync, mkdirSync } from "node:fs";
 
 for (const dir of ["nodes/LaunchDirectory", "credentials"]) {
   mkdirSync(`dist/${dir}`, { recursive: true });
-  copyFileSync(`${dir}/launchdirectory.svg`, `dist/${dir}/launchdirectory.svg`);
+  for (const icon of ["launchdirectory.svg", "launchdirectory.dark.svg"]) {
+    copyFileSync(`${dir}/${icon}`, `dist/${dir}/${icon}`);
+  }
 }

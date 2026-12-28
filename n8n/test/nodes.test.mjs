@@ -1,6 +1,7 @@
 // Unit tests against the compiled nodes, with a fake n8n context (no network).
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -14,9 +15,12 @@ function ctx(params, responder, extra = {}) {
   const c = {
     calls,
     getInputData: () => [{ json: {} }],
-    getNodeParameter: (name) => {
-      if (!(name in params)) throw new Error(`missing param ${name}`);
-      return params[name];
+    // Same contract as n8n: (name, itemIndex, fallback) in an action, (name, fallback) in a trigger.
+    getNodeParameter: (name, ...rest) => {
+      if (name in params) return params[name];
+      const fallback = extra.poll ? rest[0] : rest[1];
+      if (fallback === undefined) throw new Error(`missing param ${name}`);
+      return fallback;
     },
     getNode: () => ({ name: "LD", type: "launchDirectory", typeVersion: 1, parameters: {} }),
     continueOnFail: () => false,
@@ -42,7 +46,12 @@ const rest = (body) => () => body;
 
 test("search calls the network REST API with site keys and returns the items", async () => {
   const c = ctx(
-    { resource: "launch", operation: "search", q: " invoice ", sort: "votes", sites: "launchdir, Beast", limit: 5 },
+    {
+      resource: "launch",
+      operation: "search",
+      limit: 5,
+      additionalFields: { q: " invoice ", sort: "votes", sites: "launchdir, Beast" },
+    },
     rest({ items: [{ name: "A" }, { name: "B" }], sites_searched: 2 }),
   );
   const [out] = await new LaunchDirectory().execute.call(c);
@@ -54,13 +63,16 @@ test("search calls the network REST API with site keys and returns the items", a
 });
 
 test("a bad site key is refused before any call", async () => {
-  const c = ctx({ resource: "launch", operation: "search", q: "", sort: "newest", sites: "../x", limit: 5 }, rest({}));
+  const c = ctx(
+    { resource: "launch", operation: "search", limit: 5, additionalFields: { sites: "../x" } },
+    rest({}),
+  );
   await assert.rejects(new LaunchDirectory().execute.call(c), /Site keys/);
   assert.equal(c.calls.length, 0);
 });
 
 test("a refused network request becomes a node error, and plan asks for all sites", async () => {
-  const c = ctx({ resource: "site", operation: "plan", url: "nope", planSites: "" }, () => {
+  const c = ctx({ resource: "site", operation: "plan", url: "nope", additionalFields: { sites: "" } }, () => {
     throw Object.assign(new Error("Request failed with status code 400"), { httpCode: "400" });
   });
   await assert.rejects(new LaunchDirectory().execute.call(c), /refused or could not answer/);
@@ -70,7 +82,7 @@ test("a refused network request becomes a node error, and plan asks for all site
 
 test("feed reads the site's REST API without credentials", async () => {
   const c = ctx(
-    { resource: "launch", operation: "feed", site: "https://BeastLaunches.com/x", section: "today", perPage: 3 },
+    { resource: "launch", operation: "feed", site: "https://BeastLaunches.com/x", section: "today", additionalFields: { perPage: 3 } },
     () => ({ items: [{ id: 1 }] }),
   );
   const [out] = await new LaunchDirectory().execute.call(c);
@@ -123,7 +135,7 @@ test("launchKey: network launches key by domain", () => {
 test("trigger poll stores seen keys and emits only new launches", async () => {
   const staticData = {};
   let feed = [{ id: 1 }];
-  const c = ctx({ scope: "site", site: "thelaunchdirectory.com" }, () => ({ items: feed }), { staticData });
+  const c = ctx({ scope: "site", site: "thelaunchdirectory.com" }, () => ({ items: feed }), { staticData, poll: true });
   const t = new LaunchDirectoryTrigger();
   assert.equal(await t.poll.call(c), null);
   feed = [{ id: 2 }, { id: 1 }];
@@ -131,4 +143,58 @@ test("trigger poll stores seen keys and emits only new launches", async () => {
   assert.deepEqual(out[0].map((o) => o.json.id), [2]);
   assert.equal(c.calls[0].qs.section, "recent");
   assert.equal(await t.poll.call(c), null);
+});
+
+test("with no additional field added every operation keeps its default", async () => {
+  const run = async (params) => {
+    const c = ctx(params, rest({ items: [], sites: [] }));
+    await new LaunchDirectory().execute.call(c);
+    return c.calls[0].qs;
+  };
+  assert.deepEqual(await run({ resource: "launch", operation: "search", limit: 50 }), { sort: "relevance", limit: 50 });
+  assert.deepEqual(
+    await run({ resource: "launch", operation: "feed", site: "beastlaunches.com", section: "today" }),
+    { section: "today", per_page: 20 },
+  );
+  assert.deepEqual(await run({ resource: "site", operation: "list" }), {});
+  assert.deepEqual(await run({ resource: "site", operation: "plan", url: "https://a.com" }), {
+    url: "https://a.com",
+    sites: "all",
+  });
+});
+
+test("site list and plan read their optional field", async () => {
+  const list = ctx({ resource: "site", operation: "list", additionalFields: { filter: " saas " } }, rest({ sites: [] }));
+  await new LaunchDirectory().execute.call(list);
+  assert.deepEqual(list.calls[0].qs, { q: "saas" });
+  const plan = ctx(
+    { resource: "site", operation: "plan", url: "https://a.com", additionalFields: { sites: "beast" } },
+    rest({}),
+  );
+  await new LaunchDirectory().execute.call(plan);
+  assert.deepEqual(plan.calls[0].qs, { url: "https://a.com", sites: "beast" });
+});
+
+test("the network trigger passes its optional search words", async () => {
+  const words = ctx({ scope: "network", additionalFields: { q: " ai " } }, () => ({ items: [] }), { poll: true });
+  await new LaunchDirectoryTrigger().poll.call(words);
+  assert.deepEqual(words.calls[0].qs, { q: "ai", sort: "newest", limit: 50 });
+  const every = ctx({ scope: "network" }, () => ({ items: [] }), { poll: true });
+  await new LaunchDirectoryTrigger().poll.call(every);
+  assert.deepEqual(every.calls[0].qs, { sort: "newest", limit: 50 });
+});
+
+test("every icon a node or the credential names is in the package, light and dark", () => {
+  const { LaunchDirectoryApi } = require("../dist/credentials/LaunchDirectoryApi.credentials.js");
+  const icons = [
+    ["nodes/LaunchDirectory", new LaunchDirectory().description.icon],
+    ["nodes/LaunchDirectory", new LaunchDirectoryTrigger().description.icon],
+    ["credentials", new LaunchDirectoryApi().icon],
+  ];
+  for (const [dir, icon] of icons) {
+    assert.notEqual(icon.light, icon.dark);
+    for (const file of [icon.light, icon.dark]) {
+      assert.ok(existsSync(new URL(`../dist/${dir}/${file.replace("file:", "")}`, import.meta.url)), file);
+    }
+  }
 });

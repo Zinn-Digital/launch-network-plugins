@@ -32,7 +32,7 @@ export class LaunchDirectoryTrigger implements INodeType {
   description: INodeTypeDescription = {
     displayName: "Launch Directory Network Trigger",
     name: "launchDirectoryTrigger",
-    icon: "file:launchdirectory.svg",
+    icon: { light: "file:launchdirectory.svg", dark: "file:launchdirectory.dark.svg" },
     group: ["trigger"],
     version: 1,
     subtitle: '={{"New launch: " + $parameter["scope"]}}',
@@ -46,6 +46,7 @@ export class LaunchDirectoryTrigger implements INodeType {
         displayName: "Watch",
         name: "scope",
         type: "options",
+        required: true,
         options: [
           { name: "One Site", value: "site", description: "New launches on one network site" },
           { name: "Every Network Site", value: "network", description: "New launches on any of the 52 sites" },
@@ -56,18 +57,28 @@ export class LaunchDirectoryTrigger implements INodeType {
         displayName: "Site",
         name: "site",
         type: "string",
+        required: true,
         default: "thelaunchdirectory.com",
         description: "The network site's domain",
         displayOptions: { show: { scope: ["site"] } },
       },
       {
-        displayName: "Only Launches Matching",
-        name: "q",
-        type: "string",
-        default: "",
-        placeholder: "ai",
-        description: "Optional search words; empty = every new launch",
+        displayName: "Additional Fields",
+        name: "additionalFields",
+        type: "collection",
+        placeholder: "Add Field",
+        default: {},
         displayOptions: { show: { scope: ["network"] } },
+        options: [
+          {
+            displayName: "Only Launches Matching",
+            name: "q",
+            type: "string",
+            default: "",
+            placeholder: "ai",
+            description: "Optional search words; empty = every new launch",
+          },
+        ],
       },
     ],
   };
@@ -81,7 +92,8 @@ export class LaunchDirectoryTrigger implements INodeType {
       const res = await siteRequest(this, site, "GET", "/launches", { qs: { section: "recent", per_page: 50 } });
       items = (res.items as IDataObject[]) ?? [];
     } else {
-      const q = (this.getNodeParameter("q") as string).trim().slice(0, 200);
+      const extra = this.getNodeParameter("additionalFields", {}) as IDataObject;
+      const q = String(extra.q ?? "").trim().slice(0, 200);
       const res = await networkRequest(this, "/search", { q, sort: "newest", limit: 50 });
       items = (res.items as IDataObject[]) ?? [];
     }

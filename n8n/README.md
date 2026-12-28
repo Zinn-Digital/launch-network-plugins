@@ -25,6 +25,40 @@ In n8n: **Settings > Community Nodes > Install**, then enter `@zinn-digital/n8n-
 any network site (optionally only launches matching search words). The first poll after activation only
 remembers what is already there, so you get new launches only.
 
+## Example: find launches that match your words
+
+Add a **Launch Directory Network** node with these parameters (no credentials needed):
+
+| Parameter | Value |
+|---|---|
+| Resource | Launch |
+| Operation | Search the Network |
+| Limit | `3` |
+| Additional Fields > Search Words | `invoice software` |
+| Additional Fields > Sort | Most Voted |
+
+The node returns one item per launch. Each item has this shape:
+
+```json
+{
+  "name": "AeroInvoice",
+  "tagline": "Contractor invoicing and estimating software for field crews",
+  "website": "https://www.aeroinvoicing.com/",
+  "domain": "aeroinvoicing.com",
+  "found_on": [
+    {
+      "site": "debuts",
+      "site_name": "Product Debuts",
+      "url": "https://productdebuts.com/launch/aeroinvoice",
+      "votes": 10
+    }
+  ]
+}
+```
+
+`found_on` lists every network site that carries the launch, with its page there. `website` and `domain` can be `null`.
+Use `{{ $json.found_on[0].url }}` in the next node to link to the launch.
+
 ## Credentials
 
 Only the Submission operations need a key. Create **Launch Directory API** credentials with:
@@ -35,6 +69,12 @@ Only the Submission operations need a key. Create **Launch Directory API** crede
 The key is only ever sent to the site named in the credential.
 
 Publishing a submitted listing (free or paid) is done on the site itself; these nodes never pay for anything.
+
+## Changes
+
+**1.1.0**: optional fields moved into **Additional Fields**, required fields are marked, and the icon has a light and a
+dark version. If you built a workflow with 1.0.x, open the node once and set the optional fields you used (search words,
+sort, site keys, per page, filter) again under **Additional Fields**.
 
 ## Links
 
