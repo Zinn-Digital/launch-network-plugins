@@ -2,7 +2,7 @@
   "compilerOptions": {
     "strict": true,
     "module": "commonjs",
-    "moduleResolution": "bundler",
+    "moduleResolution": "node",
     "target": "es2022",
     "lib": ["es2022", "dom"],
     "outDir": "dist",
